@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FairBasket: меню по бюджету</title>
+<style>
+  body{margin:0;background:#6e1423;color:#2b1a1d;font:16px/1.5 system-ui,sans-serif}
+  main{max-width:640px;margin:auto;padding:16px}
+  h1{color:#ffc933;font-size:2rem;line-height:1.15}
+  section{background:#fff;padding:16px;margin-bottom:16px;border-radius:6px}
+  label{display:block;margin-bottom:10px}
+  input{display:block;width:100%;box-sizing:border-box;padding:10px;font:inherit}
+  button{width:100%;padding:12px;background:#ffc933;border:0;font:700 1rem system-ui}
+  h3{margin:14px 0 4px}
+  table{width:100%;border-collapse:collapse}
+  td{padding:5px 0;border-bottom:1px dashed #bbb}
+  td:last-child{text-align:right}
+  a{color:#6e1423}
+</style>
+</head>
+<body>
+<main>
+  <h1>Что есть всю неделю на ваши деньги</h1>
+  <section>
+    <label>Бюджет на неделю, сум <input id="budget" type="number" value="500000" min="0"></label>
+    <label>Взрослые <input id="adults" type="number" value="2" min="1"></label>
+    <label>Дети <input id="kids" type="number" value="2" min="0"></label>
+    <button id="go">Составить меню</button>
+  </section>
+  <div id="result"></div>
+</main>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
