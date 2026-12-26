@@ -1,9 +1,21 @@
 const MEALS = {breakfast:"Завтрак", lunch:"Обед", dinner:"Ужин"};
+const NORMS = [["ккал",2000],["Белки, г",90],["Жиры, г",70],["Углеводы, г",250]];
 const money = n => Math.round(n).toLocaleString("ru-RU") + " сум";
 const dishCost = d => Object.entries(d[1])
   .reduce((s,[k,g]) => s + P[k][1] * g / P[k][2], 0);
 const out = document.getElementById("result");
 let week = [], people = 0, budget = 0;
+
+// Поля ориентиров над кнопкой «Составить меню»
+document.getElementById("go").insertAdjacentHTML("beforebegin", `
+  <h2>Ориентиры на день</h2>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+    ${NORMS.map(([name,v],i) => `<label>${name}
+      <input id="norm${i}" type="number" min="0" value="${v}"
+        style="width:100%;padding:12px;border:1px solid #d8dce2;border-radius:12px;font:700 1.1rem system-ui">
+    </label>`).join("")}
+  </div>
+  <p>На одного взрослого. Значения можно менять.</p>`);
 
 // Список покупок целыми упаковками
 function shop() {
@@ -38,19 +50,30 @@ function plan() {
   }
 }
 
+// Сравнение меню с ориентирами
+function nutrition(need) {
+  return NORMS.map(([name], i) => {
+    let sum = 0;
+    for (const [k,g] of Object.entries(need)) sum += P[k][i+3] * g / 100;
+    const value = Math.round(sum / people / 7);
+    const norm = Number(document.getElementById("norm" + i).value);
+    const diff = norm ? Math.round((value - norm) / norm * 100) : 0;
+    const bad = Math.abs(diff) >= 10;
+    return `<div style="padding:6px 0;color:${bad ? "#8a5200" : "#08593d"}">
+      ${name}: <b>${value}</b>${norm ? ` из ${norm} (${diff > 0 ? "+" : ""}${diff}%)` : ""}</div>`;
+  }).join("");
+}
+
 function render() {
   const r = shop();
-  const n = [0,0,0,0];
-  for (const [k,g] of Object.entries(r.need))
-    for (let i = 0; i < 4; i++) n[i] += P[k][i+3] * g / 100 / people / 7;
-  const [kcal,b,j,u] = n.map(Math.round);
   const left = budget - r.total;
   const swap = "float:right;border:0;background:none;color:#0c347d;font-weight:600;cursor:pointer";
 
   out.innerHTML = `
   <section>
     <h2>${left >= 0 ? "Останется " + money(left) : "Не хватает " + money(-left)}</h2>
-    <p>На взрослого в день: ${kcal} ккал, белки ${b} г, жиры ${j} г, углеводы ${u} г</p>
+    <p>На взрослого в среднем за день:</p>
+    ${nutrition(r.need)}
   </section>
   <section>
     ${week.map((d,i) => `<h3>День ${i+1}</h3>` + Object.keys(MEALS).map(m =>
