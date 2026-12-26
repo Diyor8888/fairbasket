@@ -6,6 +6,7 @@ const P = {
   buck:    ["Гречка",16000,1000,340,12,3,68],
   pasta:   ["Макароны",10000,1000,350,11,1,72],
   mash:    ["Маш",20000,1000,340,23,1,60],
+  lentil:  ["Чечевица",24000,1000,350,24,1,60],
   bread:   ["Хлеб",4000,400,260,8,2,50],
   potato:  ["Картофель",6000,1000,77,2,0,17],
   carrot:  ["Морковь",5000,1000,40,1,0,9],
@@ -25,18 +26,24 @@ const D = {
   breakfast: [
     ["Овсяная каша", {oats:80,milk:200,sugar:10,bread:50}],
     ["Яичница с хлебом", {egg:120,bread:100,oil:5}],
-    ["Рисовая молочная каша", {rice:70,milk:250,sugar:15,bread:50}]
+    ["Рисовая молочная каша", {rice:70,milk:250,sugar:15,bread:50}],
+    ["Гречка с молоком", {buck:70,milk:250,sugar:10,bread:50}],
+    ["Молочная лапша", {pasta:60,milk:250,sugar:10,bread:60}]
   ],
   lunch: [
     ["Мошхурда", {mash:60,rice:40,potato:100,carrot:50,onion:40,oil:15,bread:100}],
     ["Куриный суп с лапшой", {chicken:90,pasta:50,potato:150,carrot:40,onion:30,bread:100}],
     ["Шурпа", {beef:80,potato:250,carrot:80,onion:60,bread:100}],
-    ["Гречка с курицей", {buck:90,chicken:100,onion:30,oil:10,bread:60}]
+    ["Гречка с курицей", {buck:90,chicken:100,onion:30,oil:10,bread:60}],
+    ["Чечевичный суп", {lentil:70,potato:120,carrot:50,onion:40,oil:10,bread:100}],
+    ["Макароны с курицей", {pasta:100,chicken:90,onion:30,tomato:20,oil:10,bread:50}]
   ],
   dinner: [
     ["Макароны по-флотски", {pasta:100,beef:60,onion:40,oil:10,bread:40}],
     ["Плов с курицей", {rice:110,chicken:80,carrot:100,onion:40,oil:25}],
     ["Тушёная капуста с картошкой", {cabbage:250,potato:200,carrot:50,onion:40,tomato:20,oil:15,bread:80}],
-    ["Картошка с яйцом", {potato:300,egg:60,oil:15,bread:80}]
+    ["Картошка с яйцом", {potato:300,egg:60,oil:15,bread:80}],
+    ["Димлама с курицей", {chicken:90,potato:200,cabbage:100,carrot:60,onion:50,oil:10,bread:60}],
+    ["Гречка с яйцом", {buck:90,egg:60,onion:30,oil:10,bread:60}]
   ]
 };
